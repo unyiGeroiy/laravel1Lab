@@ -6,12 +6,14 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Season extends Model
 {
     use SoftDeletes;
 
     protected $fillable = [
+        'user_id',
         'title',
         'doctor',
         'actor',
@@ -22,6 +24,11 @@ class Season extends Model
         'main_enemies',
         'image_path',
     ];
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
 
     protected function premiereDate(): Attribute
     {
