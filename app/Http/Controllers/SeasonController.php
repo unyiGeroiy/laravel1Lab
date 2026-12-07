@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\SeasonRequest;
 use App\Models\Season;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Intervention\Image\ImageManager;
@@ -40,11 +41,15 @@ class SeasonController extends Controller
 
     public function edit(Season $season)
     {
+        Gate::authorize('update-season', $season);
+
         return view('seasons.form', compact('season'));
     }
 
     public function update(SeasonRequest $request, Season $season)
     {
+        Gate::authorize('update-season', $season);
+
         $data = $request->validated();
 
         if ($request->hasFile('image')) {
@@ -59,9 +64,26 @@ class SeasonController extends Controller
 
     public function destroy(Season $season)
     {
+        Gate::authorize('delete-season', $season);
+
         $season->delete();
 
-        return redirect()->route('seasons.index');
+        return redirect()->route('users.show', $season->user->username);
+    }
+
+    public function restore(Season $season)
+    {
+        $season->restore();
+
+        return back();
+    }
+
+    public function forceDelete(Season $season)
+    {
+        $this->deleteImage($season->image_path);
+        $season->forceDelete();
+
+        return back();
     }
 
     private function saveImage(UploadedFile $file): string

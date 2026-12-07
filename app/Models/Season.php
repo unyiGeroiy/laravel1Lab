@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Support\Facades\Gate;
 
 class Season extends Model
 {
@@ -43,5 +45,31 @@ class Season extends Model
         return Attribute::make(
             set: fn ($value) => trim($value),
         );
+    }
+    protected static function booted(): void
+    {
+        static::creating(function (Season $season) {
+            $season->user_id ??= auth()->id();
+        });
+
+        static::updating(function (Season $season) {
+            if (Gate::denies('update-season', $season)) {
+                throw new AuthorizationException('Нет прав на изменение сезона');
+            }
+        });
+
+        static::deleting(function (Season $season) {
+            $ability = $season->isForceDeleting() ? 'force-delete-season' : 'delete-season';
+
+            if (Gate::denies($ability, $season)) {
+                throw new AuthorizationException('Нет прав на удаление сезона');
+            }
+        });
+
+        static::restoring(function (Season $season) {
+            if (Gate::denies('restore-season')) {
+                throw new AuthorizationException('Нет прав на восстановление сезона');
+            }
+        });
     }
 }

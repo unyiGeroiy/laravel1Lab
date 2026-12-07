@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use Illuminate\Support\Facades\Gate;
 
 class UserController extends Controller
 {
@@ -23,6 +24,10 @@ class UserController extends Controller
 
         $seasons = $user->seasons()->with('user')->orderBy('premiere_date')->get();
 
-        return view('users.show', compact('user', 'prev', 'next', 'seasons'));
+        $trashed = Gate::allows('view-trashed-seasons', $user)
+            ? $user->seasons()->onlyTrashed()->latest('deleted_at')->get()
+            : collect();
+
+        return view('users.show', compact('user', 'prev', 'next', 'seasons', 'trashed'));
     }
 }

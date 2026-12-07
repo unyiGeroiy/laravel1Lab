@@ -22,4 +22,39 @@
   </div>
 
   @include('seasons._grid')
+    @if ($trashed->isNotEmpty())
+    <h2 class="main-title mt-5">Удалённые сезоны</h2>
+
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="list-group">
+          @foreach ($trashed as $season)
+            <div class="list-group-item bg-dark text-light border-secondary d-flex justify-content-between align-items-center">
+              <span>
+                {{ $season->title }}
+                <small class="opacity-75">удалён {{ $season->deleted_at->format('d.m.Y H:i') }}</small>
+              </span>
+              <div class="d-flex gap-2">
+                @can('restore-season')
+                  <form method="POST" action="{{ route('seasons.restore', $season) }}" class="m-0">
+                    @csrf
+                    @method('PATCH')
+                    <button type="submit" class="btn btn-sm btn-outline-light">Восстановить</button>
+                  </form>
+                @endcan
+                @can('force-delete-season')
+                  <form method="POST" action="{{ route('seasons.force-delete', $season) }}" class="m-0"
+                        onsubmit="return confirm('Удалить навсегда?')">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="btn btn-sm btn-danger">Удалить навсегда</button>
+                  </form>
+                @endcan
+              </div>
+            </div>
+          @endforeach
+        </div>
+      </div>
+    </div>
+  @endif
 @endsection

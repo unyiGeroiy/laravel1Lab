@@ -28,12 +28,16 @@
     </div>
 
     <div class="modal-footer">
-      <a href="{{ route('seasons.edit', $season) }}" class="btn btn-outline-light">Редактировать</a>
-      <form action="{{ route('seasons.destroy', $season) }}" method="POST" onsubmit="return confirm('Удалить сезон?')">
-        @csrf
-        @method('DELETE')
-        <button type="submit" class="btn btn-danger">Удалить</button>
-      </form>
+      <span class="modal-nav-hint">← → для переключения</span>
+      @can('update-season', $season)
+        <a href="{{ route('seasons.edit', $season) }}" class="btn btn-outline-light">Редактировать</a>
+      @endcan
+      @can('delete-season', $season)
+        <form action="{{ route('seasons.destroy', $season) }}" method="POST" onsubmit="return confirm('Удалить сезон?')">
+          @csrf
+          @method('DELETE')
+          <button type="submit" class="btn btn-danger">Удалить</button>
+        </form>
+      @endcan
     </div>
-  </div>
 @endsection
