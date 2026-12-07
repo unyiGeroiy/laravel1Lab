@@ -4,7 +4,7 @@
   <div class="modal-content">
     <div class="modal-header">
       <h5 class="modal-title">{{ $season->title }} — {{ $season->doctor }}</h5>
-      <a href="{{ route('seasons.index') }}" class="btn-close btn-close-white" data-bs-dismiss="modal"></a>
+      <a href="{{ route('seasons.index') }}" class="btn-close btn-close-white"></a>
     </div>
 
     <div class="modal-body">
@@ -43,7 +43,7 @@
       @endforelse
 
       @auth
-        <form method="POST" action="{{ route('comments.store', $season) }}" class="mt-3">
+        <form method="POST" action="{{ route('comments.store', $season) }}" class="mt-3 js-comment-form">
           @csrf
           <textarea name="body" rows="2" maxlength="1000" required class="form-control mb-2" placeholder="Ваш комментарий"></textarea>
           <button type="submit" class="btn btn-primary btn-sm">Добавить комментарий</button>

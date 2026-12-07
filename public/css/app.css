@@ -22036,3 +22036,10 @@ body {
 .icon-loading {
   font-size: 26px;
 }
+
+.container > .modal-content {
+  border: none;
+}
+.container > .modal-content .modal-nav-hint {
+  display: none;
+}

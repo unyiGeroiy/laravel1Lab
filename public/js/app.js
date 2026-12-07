@@ -3029,24 +3029,61 @@ document.addEventListener('DOMContentLoaded', function () {
       return _ref.apply(this, arguments);
     };
   }();
+  content.addEventListener('click', function (e) {
+    if (e.target.closest('.btn-close')) {
+      e.preventDefault();
+      modal.hide();
+    }
+  });
+  content.addEventListener('submit', /*#__PURE__*/function () {
+    var _ref2 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee2(e) {
+      var form;
+      return _regenerator().w(function (_context2) {
+        while (1) switch (_context2.n) {
+          case 0:
+            form = e.target.closest('.js-comment-form');
+            if (form) {
+              _context2.n = 1;
+              break;
+            }
+            return _context2.a(2);
+          case 1:
+            e.preventDefault();
+            _context2.n = 2;
+            return fetch(form.action, {
+              method: 'POST',
+              body: new FormData(form)
+            });
+          case 2:
+            _context2.n = 3;
+            return load(current);
+          case 3:
+            return _context2.a(2);
+        }
+      }, _callee2);
+    }));
+    return function (_x2) {
+      return _ref2.apply(this, arguments);
+    };
+  }());
   links.forEach(function (link, i) {
     link.addEventListener('click', /*#__PURE__*/function () {
-      var _ref2 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee2(e) {
-        return _regenerator().w(function (_context2) {
-          while (1) switch (_context2.n) {
+      var _ref3 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee3(e) {
+        return _regenerator().w(function (_context3) {
+          while (1) switch (_context3.n) {
             case 0:
               e.preventDefault();
-              _context2.n = 1;
+              _context3.n = 1;
               return load(i);
             case 1:
               modal.show();
             case 2:
-              return _context2.a(2);
+              return _context3.a(2);
           }
-        }, _callee2);
+        }, _callee3);
       }));
-      return function (_x2) {
-        return _ref2.apply(this, arguments);
+      return function (_x3) {
+        return _ref3.apply(this, arguments);
       };
     }());
   });

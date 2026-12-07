@@ -36,6 +36,21 @@ document.addEventListener('DOMContentLoaded', () => {
     content.innerHTML = page.querySelector('.modal-content').innerHTML;
   };
 
+  content.addEventListener('click', (e) => {
+    if (e.target.closest('.btn-close')) {
+      e.preventDefault();
+      modal.hide();
+    }
+  });
+
+  content.addEventListener('submit', async (e) => {
+    const form = e.target.closest('.js-comment-form');
+    if (!form) return;
+    e.preventDefault();
+    await fetch(form.action, { method: 'POST', body: new FormData(form) });
+    await load(current);
+  });
+
   links.forEach((link, i) => {
     link.addEventListener('click', async (e) => {
       e.preventDefault();

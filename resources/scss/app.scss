@@ -189,3 +189,10 @@ $card-colors: (
 .icon-loading {
   font-size: 26px;
 }
+.container > .modal-content {
+  border: none;
+
+  .modal-nav-hint {
+    display: none;
+  }
+}
