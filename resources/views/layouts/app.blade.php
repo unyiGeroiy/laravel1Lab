@@ -14,10 +14,23 @@
         <a class="navbar-brand" href="{{ route('seasons.index') }}">
           <img src="{{ asset('storage/images/doctorWhoLogo.png') }}" alt="Доктор Кто" class="logo-img">
         </a>
-        <div>
-          <a href="{{ route('seasons.create') }}" class="btn btn-outline-light me-2">
-            <i class="fa-solid me-2"></i>Добавить
-          </a>
+
+        <div class="d-flex align-items-center gap-2">
+          @auth
+            <a href="{{ route('seasons.create') }}" class="btn btn-outline-light me-4">
+              <i class="fa-solid fa-plus me-2"></i>Добавить
+            </a>
+            <span class="text-light">{{ auth()->user()->name }}</span>
+            <form method="POST" action="{{ route('logout') }}" class="m-0">
+              @csrf
+              <button type="submit" class="btn btn-outline-light">Выйти</button>
+            </form>
+          @endauth
+
+          @guest
+            <a href="{{ route('login') }}" class="btn btn-outline-light">Вход</a>
+            <a href="{{ route('register') }}" class="btn btn-primary">Регистрация</a>
+          @endguest
         </div>
       </div>
     </nav>
