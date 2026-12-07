@@ -13,7 +13,7 @@ class SeasonController extends Controller
 {
     public function index()
     {
-        $seasons = Season::orderBy('premiere_date')->get();
+        $seasons = Season::with('user')->orderBy('premiere_date')->get();
 
         return view('seasons.index', compact('seasons'));
     }
@@ -28,7 +28,7 @@ class SeasonController extends Controller
         $data = $request->validated();
         $data['image_path'] = $this->saveImage($request->file('image'));
 
-        Season::create($data);
+        $request->user()->seasons()->create($data);
 
         return redirect()->route('seasons.index');
     }

@@ -19,6 +19,9 @@
           <p><b>Доктор:</b> {{ $season->actor }}</p>
           <p><b>Премьера:</b> {{ $season->premiere_date->format('d.m.Y') }}</p>
           <p><b>Ключевые серии:</b> {{ $season->key_episodes }}</p>
+          @if ($season->user)
+            <p><b>Автор:</b> <a href="{{ route('users.show', $season->user->username) }}">{{ $season->user->name }}</a></p>
+          @endif
           <p><b>Главные враги:</b> {{ $season->main_enemies }}</p>
         </div>
       </div>

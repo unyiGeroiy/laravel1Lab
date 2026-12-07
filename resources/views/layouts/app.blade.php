@@ -17,6 +17,7 @@
 
         <div class="d-flex align-items-center gap-2">
           @auth
+            <a href="{{ route('users.index') }}" class="btn btn-outline-light">Пользователи</a>
             <a href="{{ route('seasons.create') }}" class="btn btn-outline-light me-4">
               <i class="fa-solid fa-plus me-2"></i>Добавить
             </a>
