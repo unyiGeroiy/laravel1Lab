@@ -46,6 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.addEventListener('keydown', (e) => {
     if (!modalEl.classList.contains('show')) return;
+    if (e.target.closest('textarea, input')) return;
     if (e.key === 'ArrowRight') load(current + 1);
     if (e.key === 'ArrowLeft') load(current - 1);
   });

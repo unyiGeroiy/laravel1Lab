@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 
 class UserController extends Controller
@@ -14,7 +15,7 @@ class UserController extends Controller
         return view('users.index', compact('users'));
     }
 
-    public function show(User $user)
+    public function show(Request $request, User $user)
     {
         $users = User::orderBy('name')->get();
         $index = $users->search(fn ($item) => $item->is($user));
@@ -28,6 +29,10 @@ class UserController extends Controller
             ? $user->seasons()->onlyTrashed()->latest('deleted_at')->get()
             : collect();
 
-        return view('users.show', compact('user', 'prev', 'next', 'seasons', 'trashed'));
+        $friends = $user->friends()->orderBy('name')->get();
+
+        $isFriend = $request->user()->friends()->whereKey($user->id)->exists();
+
+        return view('users.show', compact('user', 'prev', 'next', 'seasons', 'trashed', 'friends', 'isFriend'));
     }
 }

@@ -21,6 +21,32 @@
     </div>
   </div>
 
+  <div class="text-center mb-4">
+    @if (auth()->user()->isNot($user))
+      @if ($isFriend)
+        <form method="POST" action="{{ route('friends.destroy', $user->username) }}" class="d-inline">
+          @csrf
+          @method('DELETE')
+          <button type="submit" class="btn btn-outline-light">Удалить из друзей</button>
+        </form>
+      @else
+        <form method="POST" action="{{ route('friends.store', $user->username) }}" class="d-inline">
+          @csrf
+          <button type="submit" class="btn btn-primary">Добавить в друзья</button>
+        </form>
+      @endif
+    @endif
+
+    <p class="mt-3 mb-0">
+      Друзья:
+      @forelse ($friends as $friend)
+        <a href="{{ route('users.show', $friend->username) }}">{{ $friend->name }}</a>@if (! $loop->last), @endif
+      @empty
+        <span class="opacity-75">пока нет</span>
+      @endforelse
+    </p>
+  </div>
+
   @include('seasons._grid')
     @if ($trashed->isNotEmpty())
     <h2 class="main-title mt-5">Удалённые сезоны</h2>

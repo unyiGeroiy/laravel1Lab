@@ -13,7 +13,7 @@
               {{ $season->premiere_date->year }} год | {{ $season->doctor }}<br>
               {{ $season->short_description }}
             </p>
-            <p class="card-text small opacity-75">Автор: {{ $season->user?->name ?? '—' }}</p>
+            <p class="card-text small opacity-75">Автор: {{ $season->user?->name ?? '—' }} | {{ $season->created_at->format('d.m.Y H:i') }}</p>
           </div>
         </article>
       </a>

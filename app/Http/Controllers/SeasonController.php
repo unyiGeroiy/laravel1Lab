@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Intervention\Image\ImageManager;
+use Illuminate\Http\Request;
 
 class SeasonController extends Controller
 {
@@ -34,9 +35,13 @@ class SeasonController extends Controller
         return redirect()->route('seasons.index');
     }
 
-    public function show(Season $season)
+    public function show(Request $request, Season $season)
     {
-        return view('seasons.show', compact('season'));
+        $season->load('comments.user');
+
+        $friendIds = $request->user() ? $request->user()->friends()->pluck('users.id') : collect();
+
+        return view('seasons.show', compact('season', 'friendIds'));
     }
 
     public function edit(Season $season)
