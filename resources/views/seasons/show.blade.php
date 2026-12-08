@@ -52,7 +52,7 @@
     </div>
 
     <div class="modal-footer">
-      <span class="modal-nav-hint">← → для переключения</span>
+      <span class="modal-nav-hint">для переключения стрелки</span>
       @can('update-season', $season)
         <a href="{{ route('seasons.edit', $season) }}" class="btn btn-outline-light">Редактировать</a>
       @endcan
